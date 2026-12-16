@@ -1,8 +1,27 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/reservation-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.1-alpha - 2026-12-16
+
+### Changed
+
+- The development requirements accept `phil/calendar-bundle` 0.2 and `phil/recurrence-bundle` 0.2, the minor versions of
+  their main branches and no earlier one, so that the package installs on its own beside those bundles.
+- Requires the latest minor of each dependency (`doctrine/orm` 3.8, `doctrine/dbal` 4.6, `symfony/polyfill-php86`
+  1.43, `symfony/translation-contracts` 3.8), and of each development requirement (`doctrine/doctrine-bundle` 3.4,
+  `doctrine/persistence` 4.2, `symfony/event-dispatcher-contracts` 3.8).
+- The development requirements take `phil/calendar-bundle` 0.3, the minor version published on 2026-12-15, and no
+  earlier one.
+
+### Security
+
+- Requires `symfony/form` 8.2.2: the security releases of Symfony of 2026-12-16 fix the advisories on the earlier
+  versions, which are no longer accepted. The advisories fixed: `symfony/form` `CVE-2026-151734` and `CVE-2026-149616`.
 
 ## 0.1.0-alpha - 2026-11-20
 
