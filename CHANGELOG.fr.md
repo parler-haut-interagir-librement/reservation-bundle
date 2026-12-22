@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f1687775a7e78115d78edd009d61a81484a60649af42fc12dcd30d78dd609f12 -->
+<!-- phil-dev source-sha256=4f97f0f7d6920acf642b4fb86296fb62fb26820adbb61a44194fb99776a3bd41 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/reservation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.2-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/calendar-bundle` 0.4, la version mineure qu'ouvre sa branche
+  principale, et aucune plus ancienne.
+
+### Corrigé
+
+- Une option et la portée des rappels durent le temps prévu autour d'un changement d'heure, quand l'horloge est dans un
+  fuseau qui en a un : l'écart était d'une heure.
 
 ## 0.1.1-alpha - 2026-12-16
 

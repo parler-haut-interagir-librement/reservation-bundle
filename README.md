@@ -1,5 +1,7 @@
 # phil/reservation-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/reservation-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/reservation-bundle)
+
 **Reservations for Symfony: resources and their reservations in Doctrine, booked one request at a time per resource.**
 
 phil/reservation-bundle keeps bookable resources and their reservations in Doctrine, and books them with the rules,
@@ -67,8 +69,8 @@ public function book(Reservations $reservations, ViolationMessages $messages, st
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2 or later, Doctrine ORM 3.7 and DBAL 4.5 or later. `symfony/console`, `symfony/messenger` and
-`phil/calendar-bundle` are optional.
+PHP 8.5 or later, Symfony 8.2.2 or later, Doctrine ORM 3.7 and DBAL 4.5 or later. `symfony/console`, `symfony/messenger`
+and `phil/calendar-bundle` are optional.
 
 ## Contributing
 

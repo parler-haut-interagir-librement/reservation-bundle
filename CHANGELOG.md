@@ -6,6 +6,18 @@ All notable changes to `phil/reservation-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.2-alpha - 2026-12-22
+
+### Changed
+
+- The development requirements take `phil/calendar-bundle` 0.4, the minor version its main branch opens, and no earlier
+  one.
+
+### Fixed
+
+- A hold and the reach of the reminders last the time set around a change of time, when the clock runs in a timezone
+  that has one: it was an hour off.
+
 ## 0.1.1-alpha - 2026-12-16
 
 ### Changed

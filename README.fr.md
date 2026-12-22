@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=c716fd786bc8242db40259450b582005bcd947f00d69326a20b2148be2743487 -->
+<!-- phil-dev source-sha256=2142493aad86dd83934d44a9f6065d86a94ed22672bbb8cee41d3056b434ce05 -->
 # phil/reservation-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/reservation-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/reservation-bundle)
 
 **Des réservations pour Symfony : les ressources et leurs réservations dans Doctrine, réservées une requête à la fois
 par ressource.**
@@ -71,7 +73,7 @@ public function book(Reservations $reservations, ViolationMessages $messages, st
 
 ## Prérequis
 
-PHP 8.5 ou plus récent, Symfony 8.2 ou plus récent, Doctrine ORM 3.7 et DBAL 4.5 ou plus récent. `symfony/console`,
+PHP 8.5 ou plus récent, Symfony 8.2.2 ou plus récent, Doctrine ORM 3.7 et DBAL 4.5 ou plus récent. `symfony/console`,
 `symfony/messenger` et `phil/calendar-bundle` sont facultatifs.
 
 ## Contribuer
