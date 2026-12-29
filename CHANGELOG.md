@@ -6,6 +6,20 @@ All notable changes to `phil/reservation-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the keys to `utf8mb4_bin` and keeps every row. See [Upgrading from 0.1](doc/installation.md#upgrading-from-01).
+On PostgreSQL, there is nothing to run.
+
+### Security
+
+- On MySQL and MariaDB, a query of the application for the reservations of the holder `ann` no longer finds, exports or
+  erases those of `Ann`: `holder` set no collation, so that it folded case and accents. `BinaryKeysListener` gives it
+  `utf8mb4_bin`.
+- Refuses `phil/calendar-bundle` before 0.5.0-alpha when installed, where MySQL let a member read and erase the calendar
+  of another; earlier versions are no longer accepted.
+
 ## 0.1.2-alpha - 2026-12-22
 
 ### Changed

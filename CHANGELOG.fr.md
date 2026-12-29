@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4f97f0f7d6920acf642b4fb86296fb62fb26820adbb61a44194fb99776a3bd41 -->
+<!-- phil-dev source-sha256=0c895a43269bb0042290a5788cb33884c6c2a5557ac96f3041a9f4f5a99d9adc -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/reservation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne. Voir [Mise à niveau depuis
+0.1](doc/fr/installation.md#mise-à-niveau-depuis-01). Sur PostgreSQL, il n'y a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, une requête de l'application pour les réservations du titulaire `ann` ne trouve, n'exporte ni
+  n'efface plus celles d'`Ann` : `holder` ne fixait aucune collation, si bien qu'elle ignorait la casse et les accents.
+  `BinaryKeysListener` lui donne `utf8mb4_bin`.
+- Refuse `phil/calendar-bundle` avant la 0.5.0-alpha quand il est installé, où MySQL laissait un membre lire et effacer
+  le calendrier d'un autre ; les versions antérieures ne sont plus acceptées.
 
 ## 0.1.2-alpha - 2026-12-22
 
