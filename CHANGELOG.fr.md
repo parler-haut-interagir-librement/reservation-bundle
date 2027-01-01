@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0c895a43269bb0042290a5788cb33884c6c2a5557ac96f3041a9f4f5a99d9adc -->
+<!-- phil-dev source-sha256=e571fc0c293cba3f3dcf369dcab13cf9c73936088020fe3ddd46b041d3c4ed7a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,36 @@
 Tous les changements notables de `phil/reservation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2027-01-01
+
+**À la mise à niveau :** si l'application avait enregistré son propre exportateur ou effaceur sous le nom de module
+`reservations`, retirez-le : phil/privacy-bundle refuse deux modules du même nom.
+
+### Sécurité
+
+- Avec `phil/privacy-bundle` 0.6.4 ou plus récent, les réservations d'un titulaire font partie de ses demandes d'accès
+  et d'effacement ; elles manquaient aux deux, et un effacement déclaré fait laissait l'identifiant du titulaire sur
+  chaque réservation. L'effacement retire le titulaire ; les réservations restent, et gardent leurs unités. Voir
+  [Données personnelles](doc/fr/reservations.md#données-personnelles).
+- Refuse `phil/booking-bundle` avant la 0.2.1-alpha quand il est installé : il trouve les rendez-vous d'une personne par
+  le titulaire de leurs réservations, et ne trouverait plus ceux dont le titulaire a été effacé d'abord.
+
+### Ajouté
+
+- Le port `ResourceHours` : un service dont il est l'alias donne les heures qu'une ressource a vraiment — moins ses
+  absences, ses jours fériés —, et `Reservations` décide par elles `check()`, `hold()`, `book()`, `reschedule()`, une
+  retenue expirée et `slots()`, sous le verrou de la ressource pour chaque demande qui prend des unités. Sans lui, rien ne
+  change.
+- `BookableResource::bookable()` reçoit les heures par lesquelles décider, au lieu des siennes.
+- L'événement `HolderErasing`, émis avant que le titulaire soit retiré, pour ce que l'application garde à côté d'une
+  réservation.
+- Le port `HolderReservations`, qui lit toutes les réservations d'un titulaire.
+
+### Modifié
+
+- Les exigences de développement acceptent `phil/calendar-bundle` 0.6, la version mineure qu'ouvre sa branche
+  principale, en plus de 0.5.
 
 ## 0.2.0-alpha - 2026-12-29
 

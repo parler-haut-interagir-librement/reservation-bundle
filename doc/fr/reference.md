@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4cbe21a63fa7cdbd966c2a11d9cf10036974daf2a1f4bb28c1bd4df574075fd5 -->
+<!-- phil-dev source-sha256=cdcf618946b84ad11e2c1aeda97fa87da8198cd907c54e9f93a70764afcff2e2 -->
 # Référence
 
 | Type | Rôle |
@@ -14,6 +14,7 @@
 | `Application\Reservations` | Vérifie, retient, réserve, confirme, déplace, annule, liste les créneaux, fait expirer les retenues |
 | `Application\Reminders` | Envoie les rappels dus |
 | `Application\ReservationDraft` | Ce que remplit le formulaire de réservation |
+| `Application\Contract\ResourceHours` | Le port des heures qu'une ressource a vraiment sur une période |
 | `Application\Contract\ReminderSender` | Le port qui envoie un rappel |
 | `Application\Message\SendReservationReminder` | Le message Messenger d'un rappel |
 | `Application\Exception\ReservationRefused` | Un refus, avec sa décision |
@@ -27,3 +28,6 @@
 | `Infrastructure\Console\SendRemindersCommand` | `phil:reservation:send-reminders` |
 | `Infrastructure\Messenger\MessengerReminderSender` | Envoie chaque rappel sous forme de message |
 | `Infrastructure\Calendar\ReservationItems` | Les réservations confirmées dans les vues du calendrier |
+| `Domain\Contract\HolderReservations` | Le port de toutes les réservations d'un titulaire, pour ses demandes |
+| `Domain\Event\HolderErasing` | Le titulaire de ces réservations est sur le point d'être effacé |
+| `Infrastructure\Privacy\ReservationPrivacy` | L'export et l'effacement des réservations d'un titulaire, enregistré quand phil/privacy-bundle est installé |

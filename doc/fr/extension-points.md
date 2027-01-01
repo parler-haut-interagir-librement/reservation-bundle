@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0fc37b23dd2ec022f32132e566c7c8b0caf92b38aae136f6bb322ecd8230f29c -->
+<!-- phil-dev source-sha256=5db9a2eabd9bcf37dd73bcbe8b712cb7dc65ed6b046a330c18e8f8d1dcaa3ff2 -->
 # Points d'extension
 
 | Point | Comment |
@@ -7,10 +7,12 @@
 | La façon d'envoyer les rappels | Implémentez `Application\Contract\ReminderSender` et créez-en un alias, ou traitez le message `SendReservationReminder` |
 | Réagir à un changement | Écoutez `ReservationHeld`, `ReservationConfirmed`, `ReservationRescheduled`, `ReservationCancelled` et `ReservationExpired` |
 | Les mots des raisons et les libellés | Les messages du domaine `phil_reservation`, dans les traductions de l'application |
+| Les heures qu'une ressource a vraiment : absences, jours fériés | Implémentez `Application\Contract\ResourceHours` et créez-en un alias ; enregistrez ce qui les change dans `ReservationRepository::exclusively()`, pour qu'aucune demande en cours ne le manque |
 | Des règles propres à l'application | Vérifiez-les avant d'appeler `Reservations`, ou construisez un `Bookable` de `phil/reservation` avec votre propre `Rule` |
 | La quantité que lit chaque exécution | L'option `batch` |
 | Le calendrier | L'option `calendar`, et les étiquettes des éléments pour les filtres du calendrier |
 | L'horloge | Le service `clock` : le bundle ne lit jamais l'heure lui-même |
+| Les demandes d'accès et d'effacement | Installez phil/privacy-bundle ; écoutez `HolderErasing` pour effacer ce que vous gardez à côté d'une réservation, et donnez un alias à `Domain\Contract\HolderReservations` quand les réservations sont gardées ailleurs |
 
 ## Ce qui est construit sur le bundle
 
